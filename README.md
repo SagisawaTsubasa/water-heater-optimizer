@@ -179,7 +179,7 @@ Yes. Add two optimizer instances, both pointing to the same inlet sensor but dif
   Added: read-only FumihaHub panel page (recommendation, parameters, auto-adjust state; requires FumihaHub, logs and does nothing without it)
 
 ### 0.3.0
-> 已知待办（经审查评估延后）：forced 下发的服务调用在飞期间若进水传感器恰好上报，可能多发一条同值的 `set_temperature`（毫秒级窗口，存量类，概率 ~10⁻⁴~10⁻³/次改参，无振荡无风暴；2026-10-02 第三轮审查确认）  
+> 已知待办（低概率边缘窗口，暂缓处理）：forced 下发的服务调用在飞期间若进水传感器恰好上报，可能多发一条同值的 `set_temperature`（毫秒级窗口，存量类，概率 ~10⁻⁴~10⁻³/次改参，无振荡无风暴）  
 > Known deferred: a millisecond window during an in-flight apply can send one redundant same-value `set_temperature` (pre-existing, reviewed and accepted)
 - 新增：目标温度与热水比例以 `number` 实体暴露，可直接在仪表盘/更多信息对话框修改，立即生效  
   Added: target temperature and hot water ratio are now exposed as `number` entities, directly adjustable with immediate effect
