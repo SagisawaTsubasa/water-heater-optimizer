@@ -190,7 +190,7 @@ class HotWaterRatioNumber(_OptimizerNumber):
     _attr_icon = "mdi:water-percent"
     _attr_native_min_value = 0.3
     _attr_native_max_value = 0.95
-    _attr_native_step = 0.05
+    _attr_native_step = 0.01
     _attr_mode = NumberMode.SLIDER
 
 

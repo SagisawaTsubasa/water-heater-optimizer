@@ -105,7 +105,7 @@ class WaterHeaterOptimizerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 NumberSelectorConfig(min=30, max=60, step=1, unit_of_measurement="°C")
             ),
             vol.Required(CONF_HOT_WATER_RATIO, default=DEFAULT_RATIO): NumberSelector(
-                NumberSelectorConfig(min=0.3, max=0.95, step=0.05, mode="slider")
+                NumberSelectorConfig(min=0.3, max=0.95, step=0.01, mode="slider")
             ),
             vol.Optional(CONF_MIN_TEMP, default=DEFAULT_MIN_TEMP): NumberSelector(
                 NumberSelectorConfig(min=30, max=60, step=1, unit_of_measurement="°C")
@@ -188,7 +188,7 @@ class WaterHeaterOptimizerOptionsFlow(config_entries.OptionsFlow):
                 CONF_HOT_WATER_RATIO,
                 default=self._current(CONF_HOT_WATER_RATIO, DEFAULT_RATIO),
             ): NumberSelector(
-                NumberSelectorConfig(min=0.3, max=0.95, step=0.05, mode="slider")
+                NumberSelectorConfig(min=0.3, max=0.95, step=0.01, mode="slider")
             ),
             vol.Optional(
                 CONF_MIN_TEMP,

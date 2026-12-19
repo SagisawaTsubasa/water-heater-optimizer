@@ -152,6 +152,10 @@ Yes. Add two optimizer instances, both pointing to the same inlet sensor but dif
 
 ## 更新日志 / Changelog
 
+### 0.5.2
+- 变更：热水比例步长 0.05 → 0.01（滑块与表单同步），比例微调一格对推荐值的影响约 0.5°C（典型参数下）；范围不变（0.30~0.95），存量值无需迁移  
+  Changed: the hot water ratio step is refined from 0.05 to 0.01 (slider and config form together) — one step now moves the recommendation by ~0.5°C at typical settings; range unchanged (0.30~0.95), existing values need no migration
+
 ### 0.5.1
 - 修复：条目重载或 HA 重启完成后，自动调节已开启且推荐值就绪时追加一次比对下发——此前结构性配置变更（如更换均值源）重载后只重算不下发，新均值恒定时监听器也不再触发，推荐值可能长期不落地（实测案例：重配均值源后推荐 46°C 一天半未下发，设备停在 50°C，手动对齐才一致）  
   Fixed: after an entry reload or HA restart completes, one compare-then-apply pass now runs when auto-adjust is on and a recommendation is ready — previously a structural re-configuration (e.g. switching the average source) only recalculated without sending, and a constant new average never triggered the listener, leaving the recommendation unapplied (real-world case: the recommended 46°C was never sent for a day and a half while the device stayed at 50°C)
